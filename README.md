@@ -74,13 +74,45 @@ A manual and automated Vulnerability Assessment and Penetration Testing (VAPT) e
 
 ```text
 web-api-vapt-assessment/
-├── README.md                 # Engagement overview & findings summary
+├── README.md                     # Engagement overview & findings summary
+├── requirements.txt              # Python dependencies
+├── run.py                        # Flask application entry point
+├── app/
+│   ├── __init__.py               # App factory (supports vulnerable & remediated modes)
+│   ├── db.py                     # Database schema & connection helpers
+│   ├── routes.py                 # Auth & Task CRUD endpoints
+│   ├── security.py               # Rate limiter & HTTP security headers
+│   └── templates/                # Web UI templates
+├── tests/
+│   └── test_vapt_findings.py     # PyTest suite verifying VAPT-01..05 & remediations
+├── poc/
+│   ├── vapt_exploit_suite.py     # Automated PoC runner against a live lab target
+│   └── postman_collection.json   # Postman collection for manual API testing
 ├── reports/
-│   └── VAPT_Report.md        # Detailed vulnerability report with PoC & remediation
+│   └── VAPT_Report.md            # Detailed vulnerability report with PoC & remediation
 ├── scans/
-│   ├── nmap_scan.txt         # Nmap service enumeration output
-│   └── zap_baseline.html     # OWASP ZAP scan summary
-└── screenshots/              # Burp Suite / ZAP PoC evidence
+│   ├── nmap_scan.txt             # Nmap service enumeration output
+│   └── zap_baseline.html         # OWASP ZAP scan summary
+└── screenshots/                  # Burp Suite / ZAP PoC evidence
+```
+
+---
+
+## Quick Start & Verification
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Run automated VAPT & remediation verification tests
+pytest -v
+
+# Start the lab app (defaults to VAPT_MODE=remediated; set VAPT_MODE=vulnerable to reproduce findings)
+python run.py
+
+# Run the standalone PoC suite against a running instance
+python poc/vapt_exploit_suite.py --base-url http://127.0.0.1:5000
 ```
 
 ---

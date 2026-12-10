@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Task Manager{% endblock %}
+{% block content %}
+<div class="nav">
+  <div>
+    <strong>Task Manager</strong>
+    <span class="badge">{{ "VULNERABLE LAB" if vulnerable_mode else "REMEDIATED" }}</span>
+  </div>
+  <div>
+    <span>Signed in as <strong>{{ username }}</strong></span> |
+    <a href="{{ url_for('main.logout') }}">Logout</a>
+  </div>
+</div>
+
+<h2>Your Tasks</h2>
+{% if tasks %}
+  {% for task in tasks %}
+    <div class="task-card">
+      <div>
+        <strong>
+          {% if vulnerable_mode %}
+            {# VAPT-03: Stored XSS in vulnerable mode #}
+            {{ task.title | safe }}
+          {% else %}
+            {{ task.title }}
+          {% endif %}
+        </strong>
+        <span class="badge">{{ task.status }}</span>
+      </div>
+      {% if task.description %}
+        <p>{{ task.description }}</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No tasks yet. Create one via <code>POST /api/tasks</code>.</p>
+{% endif %}
+{% endblock %}

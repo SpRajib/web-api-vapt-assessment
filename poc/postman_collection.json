@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "Web & API VAPT — Task Manager",
+    "_postman_id": "a7c1d8e0-1122-4455-8899-vapt00000001",
+    "description": "API collection for testing authentication, task CRUD, and VAPT-01..05 payloads.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"pentester\", \"email\": \"pentester@lab.local\", \"password\": \"Str0ngPass!\"}"
+        },
+        "url": "{{baseUrl}}/register"
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"pentester\", \"password\": \"Str0ngPass!\"}"
+        },
+        "url": "{{baseUrl}}/login"
+      }
+    },
+    {
+      "name": "Tasks - Create",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Sample Task\", \"description\": \"Created from Postman\", \"status\": \"pending\"}"
+        },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "VAPT-01 - SQLi Search Payload",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?q=' OR '1'='1' -- "
+      }
+    },
+    {
+      "name": "VAPT-02 - IDOR Read Task 1",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/1"
+      }
+    },
+    {
+      "name": "VAPT-03 - Stored XSS Payload",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"<script>alert('XSS')</script>\", \"description\": \"XSS PoC\"}"
+        },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    }
+  ]
+}

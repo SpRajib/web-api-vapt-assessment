@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>OWASP ZAP Baseline Scan Summary — Task Manager Lab</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #1e293b; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.6rem 0.8rem; text-align: left; }
+    th { background: #f1f5f9; }
+    .high { color: #b91c1c; font-weight: 700; }
+    .med { color: #b45309; font-weight: 700; }
+    .low { color: #0369a1; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>OWASP ZAP Baseline Scan Summary</h1>
+  <p><strong>Target:</strong> http://127.0.0.1:5000 | <strong>Profile:</strong> Pre-Remediation Baseline</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Alert</th>
+        <th>Risk</th>
+        <th>CWE</th>
+        <th>Endpoint</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>SQL Injection</td>
+        <td class="high">High</td>
+        <td>CWE-89</td>
+        <td>/api/tasks?q=</td>
+        <td>Confirmed &amp; Remediated (VAPT-01)</td>
+      </tr>
+      <tr>
+        <td>Cross-Site Scripting (Stored)</td>
+        <td class="med">Medium</td>
+        <td>CWE-79</td>
+        <td>/</td>
+        <td>Confirmed &amp; Remediated (VAPT-03)</td>
+      </tr>
+      <tr>
+        <td>Content Security Policy (CSP) Header Not Set</td>
+        <td class="low">Low</td>
+        <td>CWE-693</td>
+        <td>All Responses</td>
+        <td>Confirmed &amp; Remediated (VAPT-05)</td>
+      </tr>
+      <tr>
+        <td>Missing Anti-clickjacking Header (X-Frame-Options)</td>
+        <td class="low">Low</td>
+        <td>CWE-693</td>
+        <td>All Responses</td>
+        <td>Confirmed &amp; Remediated (VAPT-05)</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
